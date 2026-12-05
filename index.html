@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-preset="sky" data-density="comfortable" data-layout="columns" data-font="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球文学热点监控平台 · 大兵的小屋</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="shell">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">诗</span><h1>全球文学热点监控平台 · 大兵的小屋</h1></div>
+    <div class="top-tools">
+      <div class="date-tools" role="group" aria-label="日报归档">
+        <button class="control date-arrow" id="older" type="button" aria-label="上一份日报" title="上一份日报">‹</button>
+        <select class="control date-choice" aria-label="查看日报日期" id="date-choice"></select>
+        <button class="control date-arrow" id="newer" type="button" aria-label="下一份日报" title="下一份日报">›</button>
+      </div>
+      <details class="appearance">
+        <summary class="control">外观</summary>
+        <div class="appearance-panel">
+          <label>配色 <select class="control" id="theme-preset"><option value="sky">晴空</option><option value="xiaowu">墨黑</option><option value="paper">米纸</option></select></label>
+          <label>强调色 <input class="control" aria-label="强调色" id="theme-accent" type="color"></label>
+          <label>留白 <select class="control" id="theme-density"><option value="comfortable">舒展</option><option value="compact">紧凑</option></select></label>
+          <label>内容版式 <select class="control" id="theme-layout"><option value="columns">并排</option><option value="stacked">纵排</option></select></label>
+          <label>标题 <select class="control" id="theme-font"><option value="ink">书写风格</option><option value="system">系统字体</option></select></label>
+          <div class="appearance-actions"><button type="button" class="control" id="theme-reset">恢复默认</button><button type="button" class="control" id="theme-export">导出外观</button></div>
+          <p class="appearance-feedback" id="theme-feedback" aria-live="polite">导出后可以在别的电脑沿用。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<div class="tabs-wrap" id="navigation">
+  <nav class="shell" aria-label="日报板块">
+    <div class="tabs" role="tablist" aria-label="日报板块">
+      <button class="tab" id="tab-continents" role="tab" aria-controls="continents" type="button">洲际文艺 <small></small></button>
+      <button class="tab" id="tab-poetry" role="tab" aria-controls="poetry" type="button">诗歌资讯 <small></small></button>
+      <button class="tab" id="tab-reading" role="tab" aria-controls="reading" type="button">阅读榜 <small></small></button>
+    </div>
+  </nav>
+</div>
+
+<main class="shell">
+  <form class="news-search" id="news-search" role="search" hidden>
+    <label for="news-query">搜索本期资讯</label>
+    <div class="search-input">
+      <input class="control" id="news-query" type="text" placeholder="国家、作品、诗人或关键词" autocomplete="off" enterkeyhint="search">
+      <button class="control" id="clear-query" type="button" hidden>清除</button>
+    </div>
+  </form>
+  <section id="search-results" class="search-results" aria-label="资讯搜索结果" hidden>
+    <h2>搜索结果</h2>
+    <p id="search-status" class="meta" role="status"></p>
+    <ul id="search-list" class="ranked card" hidden></ul>
+  </section>
+  <p id="archive-empty" class="card empty" hidden>还没有文学日报。</p>
+  <section id="continents" class="pane" role="tabpanel" aria-labelledby="tab-continents" tabindex="0"></section>
+  <section id="poetry" class="pane" role="tabpanel" aria-labelledby="tab-poetry" tabindex="0" hidden></section>
+  <section id="reading" class="pane" role="tabpanel" aria-labelledby="tab-reading" tabindex="0" hidden></section>
+  <details class="card sources" id="sources">
+    <summary>文学与诗歌信息源</summary>
+    <div class="source-body">
+      <ul class="source-links">
+        <li><a href="https://zgshige.com/sx/index.shtml" target="_blank" rel="noopener noreferrer">中国诗歌网 · 诗讯</a> · 查诗歌节、征稿和诗人公开发言。</li>
+        <li><a href="https://www.chinawriter.com.cn/403990/403994/index1.html" target="_blank" rel="noopener noreferrer">中国作家网 · 各地文讯</a> · 找新书、文学活动和人物故事。</li>
+        <li><a href="https://www.chinawriter.com.cn/n1/2026/1130/c418926-40843131.html" target="_blank" rel="noopener noreferrer">《诗刊》2026 年 12 月目录</a> · 按篇名和作者找新诗。</li>
+        <li><a href="https://so.douyin.com/" target="_blank" rel="noopener noreferrer">抖音站内搜索</a> · 用诗名、诗人名或一句诗，加「朗诵」「吟唱」「改编」找近期原帖。</li>
+      </ul>
+      <button class="control" id="report-export" type="button">导出这一天的数据</button>
+    </div>
+  </details>
+</main>
+<script src="assets/reports.js"></script>
+<noscript><p class="shell note">请启用 JavaScript 查看日报与切换板块。</p></noscript>
+<script src="assets/app.js"></script>
+</body>
+</html>
